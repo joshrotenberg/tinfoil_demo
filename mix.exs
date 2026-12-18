@@ -8,6 +8,7 @@ defmodule TinfoilDemo.MixProject do
       elixir: "~> 1.19",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
+      aliases: aliases(),
       tinfoil: [
         targets: [
           :darwin_arm64,
@@ -27,6 +28,10 @@ defmodule TinfoilDemo.MixProject do
     ]
   end
 
+  def cli do
+    [preferred_envs: [quality: :test]]
+  end
+
   def application do
     [
       extra_applications: [:logger]
@@ -36,7 +41,22 @@ defmodule TinfoilDemo.MixProject do
   defp deps do
     [
       {:cheer, "~> 0.1"},
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:tinfoil, github: "joshrotenberg/tinfoil", branch: "claude/drop-burrito", runtime: false}
+    ]
+  end
+
+  # `mix quality` is the gate: CI runs it, and so should you before a push.
+  defp aliases do
+    [
+      quality: [
+        "hex.audit",
+        "deps.unlock --check-unused",
+        "format --check-formatted",
+        "compile --warnings-as-errors",
+        "credo --strict",
+        "test --warnings-as-errors"
+      ]
     ]
   end
 end
