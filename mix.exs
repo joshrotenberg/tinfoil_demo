@@ -42,7 +42,7 @@ defmodule TinfoilDemo.MixProject do
     [
       {:cheer, "~> 0.1"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
-      {:tinfoil, github: "joshrotenberg/tinfoil", branch: "claude/drop-burrito", runtime: false}
+      {:tinfoil, github: "joshrotenberg/tinfoil", branch: "main", runtime: false}
     ]
   end
 
