@@ -10,9 +10,10 @@ defmodule TinfoilDemo.CLI.Root do
 
   command "tinfoil_demo" do
     about("Smoke-test CLI for the tinfoil release pipeline")
+    version(Mix.Project.config()[:version])
 
     long_about("""
-    A tiny Elixir CLI packaged with Burrito and released end-to-end
+    A tiny Elixir CLI packed into one executable and released end-to-end
     by tinfoil. Prints build info, greets users, or points you back
     at the tinfoil source.
     """)
