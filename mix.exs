@@ -4,11 +4,11 @@ defmodule TinfoilDemo.MixProject do
   def project do
     [
       app: :tinfoil_demo,
-      version: "0.10.0",
+      version: "0.11.0",
       elixir: "~> 1.19",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
-      releases: releases(),
+      aliases: aliases(),
       tinfoil: [
         targets: [
           :darwin_arm64,
@@ -17,57 +17,45 @@ defmodule TinfoilDemo.MixProject do
           :linux_arm64,
           :windows_x86_64
         ],
-        single_runner_per_os: true,
+        start: [entry: TinfoilDemo.CLI],
         extra_artifacts: [
           "LICENSE",
           %{source: "README.md", dest: "share/doc/tinfoil_demo/README.md"}
         ],
-        homebrew: [
-          enabled: true,
-          tap: "joshrotenberg/homebrew-brew",
-          token_secret: "COMMITTER_TOKEN"
-        ],
-        scoop: [
-          enabled: true,
-          bucket: "joshrotenberg/scoop-bucket",
-          token_secret: "COMMITTER_TOKEN"
-        ],
-        installer: [enabled: true]
+        installer: [enabled: true],
+        ci: [elixir_version: "1.19", otp_version: "28"]
       ]
     ]
   end
 
+  def cli do
+    [preferred_envs: [quality: :test]]
+  end
+
   def application do
     [
-      extra_applications: [:logger],
-      mod: {TinfoilDemo.Application, []}
+      extra_applications: [:logger]
     ]
   end
 
   defp deps do
     [
-      {:burrito, "~> 1.0"},
       {:cheer, "~> 0.1"},
-      {:tinfoil, "~> 0.2", runtime: false}
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
+      {:tinfoil, github: "joshrotenberg/tinfoil", branch: "main", runtime: false}
     ]
   end
 
-  defp releases do
+  # `mix quality` is the gate: CI runs it, and so should you before a push.
+  defp aliases do
     [
-      tinfoil_demo: [
-        steps: [:assemble, &Burrito.wrap/1],
-        burrito: [
-          targets: [
-            darwin_arm64: [os: :darwin, cpu: :aarch64],
-            darwin_x86_64: [os: :darwin, cpu: :x86_64],
-            linux_x86_64: [os: :linux, cpu: :x86_64],
-            linux_arm64: [os: :linux, cpu: :aarch64],
-            windows_x86_64: [os: :windows, cpu: :x86_64]
-          ],
-          # main_module is metadata-only in Burrito; the real entry is
-          # TinfoilDemo.Application.start/2.
-          main_module: TinfoilDemo.CLI
-        ]
+      quality: [
+        "hex.audit",
+        "deps.unlock --check-unused",
+        "format --check-formatted",
+        "compile --warnings-as-errors",
+        "credo --strict",
+        "test --warnings-as-errors"
       ]
     ]
   end

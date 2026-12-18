@@ -22,4 +22,8 @@ erl_crash.dump
 # Ignore package tarball (built via "mix hex.build").
 tinfoil_demo-*.tar
 
-burrito_out/
+dist/
+
+# Local agent state
+.claude/settings.local.json
+.claude/worktrees/
