@@ -4,7 +4,7 @@ defmodule TinfoilDemo.MixProject do
   def project do
     [
       app: :tinfoil_demo,
-      version: "0.11.1-cache-rehearsal.1",
+      version: "0.11.1-combined-rehearsal.1",
       elixir: "~> 1.19",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
@@ -43,10 +43,7 @@ defmodule TinfoilDemo.MixProject do
     [
       {:cheer, "~> 0.1"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
-      {:tinfoil,
-       github: "joshrotenberg/tinfoil",
-       ref: "9e2bd01d2fd5e32d31f5e744cafcade97bb55aa9",
-       runtime: false}
+      {:tinfoil, path: "candidate-hex/contents", runtime: false}
     ]
   end
 
